@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { logout } from '../../api/auth'
 import { getAdminMenus } from '../../api/admin'
+import BackHeader from '../../components/BackHeader'
 import chevron from '../../assets/admin/chevron.svg'
 import styles from './Admin.module.css'
 
@@ -31,7 +32,9 @@ export default function AdminHome() {
 
   return (
     <div className={styles.screen}>
-      <div className={styles.body}>
+      {/* 메인의 마이페이지 자리에서 들어오니 뒤로가기로 메인에 돌아가요 */}
+      <BackHeader />
+      <div className={styles.body} style={{ paddingTop: 0 }}>
         <h1 className={styles.pageTitle}>관리자 홈</h1>
         <nav className={styles.grid}>
           {MENUS.map((menu) => (
