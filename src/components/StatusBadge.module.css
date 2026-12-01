@@ -1,0 +1,25 @@
+.badge {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.pending {
+  background: var(--yellow-light);
+  color: var(--text-sub);
+}
+
+.approved {
+  background: var(--tag-green);
+  color: var(--green);
+}
+
+/* 반려는 피그마에 없어서 분홍 배경 + 오류색으로 구분해요 */
+.rejected {
+  background: var(--tag-pink);
+  color: var(--error);
+}

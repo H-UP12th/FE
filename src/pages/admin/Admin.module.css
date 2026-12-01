@@ -1,0 +1,631 @@
+/* 25~29 관리자 화면 공통 */
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: var(--safe-top) 0 calc(41px + var(--safe-bottom));
+  line-height: 1.4;
+}
+
+/* 목록 화면(26·27)은 화면 높이에 맞추고 목록만 스크롤 */
+.fixedScreen {
+  composes: screen;
+  height: 100svh;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0;
+  padding: 16px 24px 0;
+}
+
+.pageTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.sub {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 13px;
+}
+
+.error {
+  margin: 0;
+  color: var(--error);
+  font-size: 13px;
+}
+
+.empty {
+  margin: 40px 0 0;
+  color: var(--text-sub);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* 흰 카드 + 연초록 테두리 (목록 카드·메뉴 카드·통계 카드) */
+.card {
+  position: relative;
+  border: 1px solid #b8ceb9;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.chevron {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+}
+
+.countBadge {
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: var(--yellow-light);
+  color: var(--text-sub);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* 25 관리자 홈 */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.homeCard {
+  composes: card;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  height: 91px;
+  padding: 18px 16px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.logout {
+  margin: auto auto 0;
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  color: var(--text-sub);
+  font-size: 13px;
+}
+
+/* 26·27 목록 */
+.listHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.listHeader h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.listHeader span {
+  color: var(--green);
+  font-size: 10px;
+}
+
+.list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 2px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.listCard {
+  composes: card;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 76px;
+  padding: 20px 19px;
+}
+
+.listCard p {
+  margin: 0;
+}
+
+.listName {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.listInfo {
+  margin-top: 8px !important;
+  color: var(--text-sub);
+  font-size: 10px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid #c9d9ca;
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  font-size: 13px;
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--placeholder);
+}
+
+.search:focus-within {
+  border-color: var(--green);
+}
+
+.roleBadge {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--tag-green);
+  color: var(--green);
+  font-size: 10px;
+}
+
+/* 28 검수 상세 */
+.photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0 12px;
+  border-radius: 16px;
+  background: var(--tag-green);
+}
+
+.photo img,
+.photoEmpty {
+  width: 170px;
+  height: 170px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.photoEmpty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--white);
+  color: var(--placeholder);
+  font-size: 12px;
+}
+
+.photo p {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 11px;
+}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.titleRow h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.box h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.box ul,
+.box ol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-sub);
+  font-size: 11px;
+}
+
+.dot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot::before {
+  content: '';
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.box ol {
+  counter-reset: step;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  counter-increment: step;
+}
+
+.step::before {
+  content: counter(step);
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--tag-green);
+  color: var(--green);
+  font-weight: 700;
+}
+
+.tip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--yellow-light);
+  font-size: 13px;
+}
+
+.tip strong {
+  color: var(--green);
+}
+
+.reason {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--tag-pink);
+  color: var(--error);
+  font-size: 13px;
+}
+
+/* 아래 고정 버튼 */
+.actionBar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 10px;
+  margin: auto 0 calc(-41px - var(--safe-bottom));
+  padding: 12px 24px calc(24px + var(--safe-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--white);
+}
+
+/* 28-1·28-2 승인 정보 */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sectionTitle small {
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.autoBadge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--tag-green);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.uploadLabel p {
+  margin: 0;
+}
+
+.uploadLabel strong {
+  font-size: 14px;
+}
+
+.uploadLabel span {
+  color: var(--text-sub);
+  font-size: 12px;
+}
+
+.upload,
+.uploadDone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 0 18px;
+  border: 1.2px dashed var(--green);
+  border-radius: 14px;
+  background: var(--tag-green);
+  cursor: pointer;
+}
+
+.uploadDone {
+  padding: 12px 0;
+  border-style: solid;
+}
+
+.upload:focus-within,
+.uploadDone:focus-within {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.upload > span:not(.fileButton),
+.uploadDone > span:not(.fileButton) {
+  color: var(--text-sub);
+  font-size: 11px;
+}
+
+.fileInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fileButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 128px;
+  height: 38px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  color: var(--green);
+  font-size: 16px;
+}
+
+/* 선반용 미리보기: 접시 위에 일러스트 */
+.shelfPreview {
+  position: relative;
+  width: 150px;
+  height: 78px;
+}
+
+.shelfPreview img:first-child {
+  position: absolute;
+  left: 13.5px;
+  top: 35px;
+  width: 123px;
+  height: 43px;
+}
+
+.shelfPreview img:last-child {
+  position: absolute;
+  left: 12.5px;
+  top: 1px;
+  width: 125px;
+  height: 62px;
+  object-fit: contain;
+}
+
+.detailPreview {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
+
+.pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.pair > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.arrow {
+  flex: none !important;
+  padding-bottom: 13px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--yellow-light);
+  font-size: 12px;
+}
+
+.note p {
+  margin: 0;
+}
+
+.note p:last-child {
+  color: var(--text-sub);
+}
+
+.addButton {
+  padding: 10px 0;
+  border: 1px dashed var(--green);
+  border-radius: 10px;
+  background: none;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* 28-3 반려 사유 바텀시트 */
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 402px;
+  max-height: none;
+  margin: 0 auto;
+  padding: 12px 24px calc(32px + var(--safe-bottom));
+  border: none;
+  border-radius: 20px 20px 0 0;
+  background: var(--white);
+  box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.12);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.sheet::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.handle {
+  align-self: center;
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gray);
+}
+
+.sheet h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip,
+.chipOn {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: none;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.chipOn {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+  font-weight: 500;
+}
+
+.sheet textarea {
+  height: 96px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 14px;
+  resize: none;
+}
+
+/* 29 통계 */
+.segment {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #edf5e9;
+}
+
+.segment button {
+  flex: 1;
+  padding: 7px 0;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-sub);
+  font-size: 11px;
+}
+
+.segment button[aria-pressed='true'] {
+  background: var(--green);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.statCard {
+  composes: card;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 18px;
+}
+
+.statCard span {
+  color: var(--text-sub);
+  font-size: 10px;
+}
+
+.statCard strong {
+  font-size: 23px;
+}

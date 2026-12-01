@@ -5,13 +5,14 @@ import { getMyMenus } from '../api/users'
 import BackHeader from '../components/BackHeader'
 import Button from '../components/Button'
 import RecipeItem from '../components/RecipeItem'
+import StatusBadge from '../components/StatusBadge'
 import netBag from '../assets/mypage/net-bag.png'
 import chefHat from '../assets/mypage/chef-hat.png'
 import history from '../assets/mypage/history.svg'
 import styles from './MyRecipes.module.css'
 
 // 22 저장한 / 23 내가 만든 / 24 최근 본 레시피 (+ 각 빈 화면 -1)
-// 23의 승인 대기·공개 배지는 백엔드에 status가 생기면 붙여요
+// 23은 레시피마다 승인 대기·공개·반려됨 배지와, 반려됐으면 사유를 보여줘요
 const PAGES = {
   bookmarks: {
     api: 'bookmarks',
@@ -87,7 +88,16 @@ export default function MyRecipes({ kind }) {
         )}
 
         {menus.map((menu) => (
-          <RecipeItem key={menu.menuId} id={menu.menuId} name={menu.name} image={menu.imageUrl} category={menu.category} />
+          // 23 내가 만든 레시피만 승인 상태(status)가 와요 → 배지와 반려 사유를 붙여요
+          <div key={menu.menuId} className={styles.row}>
+            <div className={styles.rowMain}>
+              <RecipeItem id={menu.menuId} name={menu.name} image={menu.imageUrl} category={menu.category} />
+              {menu.status && <StatusBadge status={menu.status} />}
+            </div>
+            {menu.status === 'REJECTED' && menu.rejectReason && (
+              <p className={styles.rejectReason}>반려 사유: {menu.rejectReason}</p>
+            )}
+          </div>
         ))}
       </section>
     </div>

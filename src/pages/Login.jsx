@@ -17,8 +17,10 @@ export default function Login() {
     setError('')
     setSubmitting(true)
     try {
-      await login(Object.fromEntries(new FormData(event.currentTarget)))
-      navigate('/', { replace: true, state: { openFridge: true } })
+      const data = await login(Object.fromEntries(new FormData(event.currentTarget)))
+      // 관리자는 관리자 홈으로, 일반 사용자는 냉장고 문을 열며 메인으로
+      if (data.role === 'ADMIN') navigate('/admin', { replace: true })
+      else navigate('/', { replace: true, state: { openFridge: true } })
     } catch (err) {
       setError(err.message)
       setSubmitting(false)
