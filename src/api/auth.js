@@ -18,6 +18,8 @@ async function postAuth(path, body) {
 
   localStorage.setItem('accessToken', result.data.accessToken)
   localStorage.setItem('refreshToken', result.data.refreshToken)
+  // USER / ADMIN: 관리자 화면을 보여줄지 정할 때 써요 (진짜 권한 검사는 서버가 해요)
+  localStorage.setItem('role', result.data.role ?? 'USER')
   return result.data
 }
 
@@ -32,6 +34,7 @@ export async function checkLoginId(loginId, options) {
 }
 
 export const isLoggedIn = () => Boolean(localStorage.getItem('accessToken'))
+export const isAdmin = () => isLoggedIn() && localStorage.getItem('role') === 'ADMIN'
 
 // 로그아웃: 서버에 알리고, 성공·실패(401 등)와 상관없이 토큰을 지워요
 // 서버가 잠들어 있으면 오래 걸리니 5초만 기다려요 (다음 로그인 때 냉장고 문 모션도 다시 보이게)
@@ -47,5 +50,6 @@ export async function logout() {
   }
   localStorage.removeItem('accessToken')
   localStorage.removeItem('refreshToken')
+  localStorage.removeItem('role')
   sessionStorage.removeItem('fridgeOpened')
 }
