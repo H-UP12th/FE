@@ -4,6 +4,7 @@ import { isLoggedIn } from '../api/auth'
 import { getMenu, setBookmark } from '../api/menus'
 import BackHeader from '../components/BackHeader'
 import RatingSheet from '../components/RatingSheet'
+import StatusBadge from '../components/StatusBadge'
 import { findCategory } from '../constants/categories'
 import styles from './MenuDetail.module.css'
 
@@ -182,6 +183,8 @@ export default function MenuDetail() {
               )}
               <span className={styles.rating}>★ {Number(menu.rating.average).toFixed(1)}</span>
               <span>평가 {menu.rating.count}</span>
+              {/* 작성자가 승인 전(또는 반려된) 자기 레시피를 볼 때만 상태를 알려줘요 */}
+              {menu.status && menu.status !== 'APPROVED' && <StatusBadge status={menu.status} />}
             </div>
             {/* 11-1 공유식단: 작성자 표시 */}
             {menu.author && <p className={styles.author}>작성자 {menu.author}</p>}
