@@ -18,6 +18,7 @@ import MyRecipes from './pages/MyRecipes'
 import AdminOnly from './components/AdminOnly'
 import AdminHome from './pages/admin/AdminHome'
 import AdminMenus from './pages/admin/AdminMenus'
+import AdminMenuReview from './pages/admin/AdminMenuReview'
 
 // 관리자 화면은 AdminOnly로 감싸서 관리자만 들어와요
 const admin = (page) => <AdminOnly>{page}</AdminOnly>
@@ -45,6 +46,7 @@ export default function App() {
       <Route path="/mypage/recent" element={<MyRecipes key="recent" kind="recent" />} />
       <Route path="/admin" element={admin(<AdminHome />)} />
       <Route path="/admin/menus" element={admin(<AdminMenus />)} />
+      <Route path="/admin/menus/:menuId" element={admin(<AdminMenuReview />)} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
