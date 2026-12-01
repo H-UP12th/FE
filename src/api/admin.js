@@ -20,3 +20,7 @@ export function approveMenu(menuId, data, shelfImage, detailImage) {
 // 반려 (사유 500자 이내, 작성자에게 보여요)
 export const rejectMenu = (menuId, reason) =>
   request(`/api/admin/menus/${menuId}/reject`, { method: 'POST', body: JSON.stringify({ reason }) })
+
+// 회원 목록 (최신 가입순, keyword로 이름·닉네임 검색) → { totalCount, users: [...] }
+export const getAdminUsers = (keyword, options) =>
+  request(`/api/admin/users${keyword ? `?keyword=${encodeURIComponent(keyword)}` : ''}`, options)

@@ -17,6 +17,7 @@ import ProfileEdit from './pages/ProfileEdit'
 import MyRecipes from './pages/MyRecipes'
 import AdminOnly from './components/AdminOnly'
 import AdminHome from './pages/admin/AdminHome'
+import AdminUsers from './pages/admin/AdminUsers'
 import AdminMenus from './pages/admin/AdminMenus'
 import AdminMenuReview from './pages/admin/AdminMenuReview'
 import AdminMenuApprove from './pages/admin/AdminMenuApprove'
@@ -46,6 +47,7 @@ export default function App() {
       <Route path="/mypage/menus" element={<MyRecipes key="menus" kind="menus" />} />
       <Route path="/mypage/recent" element={<MyRecipes key="recent" kind="recent" />} />
       <Route path="/admin" element={admin(<AdminHome />)} />
+      <Route path="/admin/users" element={admin(<AdminUsers />)} />
       <Route path="/admin/menus" element={admin(<AdminMenus />)} />
       <Route path="/admin/menus/:menuId" element={admin(<AdminMenuReview />)} />
       <Route path="/admin/menus/:menuId/approve" element={admin(<AdminMenuApprove />)} />
