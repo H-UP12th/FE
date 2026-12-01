@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { isAdmin } from './api/auth'
 import Intro from './pages/Intro'
 import Signup from './pages/Signup'
 import Login from './pages/Login'
@@ -26,6 +27,11 @@ import AdminStats from './pages/admin/AdminStats'
 // 관리자 화면은 AdminOnly로 감싸서 관리자만 들어와요
 const admin = (page) => <AdminOnly>{page}</AdminOnly>
 
+// 마이페이지 자리(냉장고 MYPAGE 카드, 헤더 프로필): 관리자는 관리자 홈으로 들어가요
+function MyPageEntry() {
+  return isAdmin() ? <Navigate to="/admin" replace /> : <MyPage />
+}
+
 export default function App() {
   return (
     <Routes>
@@ -42,7 +48,7 @@ export default function App() {
       <Route path="/menus/:menuId/questions/:questionId/answer" element={<AnswerWrite />} />
       <Route path="/to-buy" element={<ToBuy />} />
       <Route path="/memo" element={<Memo />} />
-      <Route path="/mypage" element={<MyPage />} />
+      <Route path="/mypage" element={<MyPageEntry />} />
       <Route path="/mypage/edit" element={<ProfileEdit />} />
       <Route path="/mypage/bookmarks" element={<MyRecipes key="bookmarks" kind="bookmarks" />} />
       <Route path="/mypage/menus" element={<MyRecipes key="menus" kind="menus" />} />
