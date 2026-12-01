@@ -24,3 +24,6 @@ export const rejectMenu = (menuId, reason) =>
 // 회원 목록 (최신 가입순, keyword로 이름·닉네임 검색) → { totalCount, users: [...] }
 export const getAdminUsers = (keyword, options) =>
   request(`/api/admin/users${keyword ? `?keyword=${encodeURIComponent(keyword)}` : ''}`, options)
+
+// 통계 (period: WEEK 최근 7일 / ALL 전체) → { newUsers, approvedMenus, illustrationCount, pendingMenus }
+export const getAdminStats = (period, options) => request(`/api/admin/stats?period=${period}`, options)

@@ -21,6 +21,7 @@ import AdminUsers from './pages/admin/AdminUsers'
 import AdminMenus from './pages/admin/AdminMenus'
 import AdminMenuReview from './pages/admin/AdminMenuReview'
 import AdminMenuApprove from './pages/admin/AdminMenuApprove'
+import AdminStats from './pages/admin/AdminStats'
 
 // 관리자 화면은 AdminOnly로 감싸서 관리자만 들어와요
 const admin = (page) => <AdminOnly>{page}</AdminOnly>
@@ -51,6 +52,7 @@ export default function App() {
       <Route path="/admin/menus" element={admin(<AdminMenus />)} />
       <Route path="/admin/menus/:menuId" element={admin(<AdminMenuReview />)} />
       <Route path="/admin/menus/:menuId/approve" element={admin(<AdminMenuApprove />)} />
+      <Route path="/admin/stats" element={admin(<AdminStats />)} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
