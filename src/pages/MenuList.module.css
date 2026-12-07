@@ -145,13 +145,15 @@
   object-fit: cover;
 }
 
+/* 선반용 일러스트(420×351 투명 PNG): 음식이 그림 가운데, 바닥이 위에서 63% 지점에 있어요.
+   폭 186px로 줄이면 음식이 접시(123px)보다 조금 작게 되고, 음식 바닥이 접시 가운데(위에서 52px)에 오도록 올려요 */
 .food {
   position: absolute;
-  left: 1px;
-  top: 0;
-  width: 124px;
-  height: 62px;
-  object-fit: contain;
+  left: -30.5px;
+  top: -46px;
+  width: 186px;
+  height: auto;
+  pointer-events: none;
 }
 
 /* 이름표 + 노란 테이프 */

@@ -450,13 +450,13 @@
   height: 43px;
 }
 
+/* 식단 목록 선반과 같은 위치 계산 (MenuList.module.css의 .food 참고) */
 .shelfPreview img:last-child {
   position: absolute;
-  left: 12.5px;
-  top: 1px;
-  width: 125px;
-  height: 62px;
-  object-fit: contain;
+  left: -17px;
+  top: -37px;
+  width: 186px;
+  height: auto;
 }
 
 .detailPreview {

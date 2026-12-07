@@ -170,7 +170,16 @@ export default function MenuDetail() {
       {menu && (
         <>
           <div className={styles.hero}>
-            {menu.imageUrl && <img src={menu.imageUrl} alt="" width="160" height="160" />}
+            {/* 승인 전에는 사용자가 올린 원본 사진이라 잘리지 않게 칸 안에 맞춰요 */}
+            {menu.imageUrl && (
+              <img
+                src={menu.imageUrl}
+                alt=""
+                width="640"
+                height="480"
+                className={menu.status && menu.status !== 'APPROVED' ? styles.originalPhoto : undefined}
+              />
+            )}
           </div>
 
           <div className={styles.title}>

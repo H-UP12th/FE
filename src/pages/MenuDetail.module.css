@@ -14,17 +14,26 @@
   text-align: center;
 }
 
-/* 대표 이미지 (없으면 초록 배경만) */
+/* 대표 이미지 (없으면 초록 배경만)
+   상세용 일러스트는 배경까지 그린 640×480 JPG라, 칸 전체를 채우고 위아래만 조금 잘라요 */
 .hero {
   display: flex;
   justify-content: center;
-  height: 200px;
-  padding: 20px 0;
+  height: 240px;
+  overflow: hidden;
   background: var(--tag-green);
 }
 
 .hero img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+
+/* 승인 전 원본 사진: 비율이 제각각이라 초록 배경 위에 잘리지 않게 넣어요 */
+.hero .originalPhoto {
+  padding: 16px 0;
+  object-fit: contain;
 }
 
 /* 이름 + 카테고리·별점 */
