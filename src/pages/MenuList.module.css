@@ -145,13 +145,16 @@
   object-fit: cover;
 }
 
+/* 선반용 일러스트(420×351 투명 PNG): 불러온 뒤 fitFood가 음식 크기를 재서 위치·폭을 다시 정해요.
+   아래 값은 재기 전·못 잴 때 쓰는 기본 위치예요 (재는 동안은 숨겨 둬요) */
 .food {
   position: absolute;
-  left: 1px;
-  top: 0;
-  width: 124px;
-  height: 62px;
-  object-fit: contain;
+  left: -10.5px;
+  top: -16px;
+  width: 144px;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* 이름표 + 노란 테이프 */
@@ -170,7 +173,11 @@
   font-size: 15px;
   font-weight: 500;
   line-height: normal;
-  white-space: nowrap;
+  /* 긴 이름은 옆 칸·화면 밖으로 넘치지 않게 단어 단위로 줄을 바꿔요 */
+  width: max-content;
+  max-width: 150px;
+  text-align: center;
+  word-break: keep-all;
 }
 
 .tape {

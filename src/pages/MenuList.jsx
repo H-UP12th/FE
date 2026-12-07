@@ -4,6 +4,7 @@ import { isLoggedIn } from '../api/auth'
 import { getMenus } from '../api/menus'
 import BackHeader from '../components/BackHeader'
 import { CATEGORIES } from '../constants/categories'
+import { fitFood } from '../utils/fitFood'
 import plate from '../assets/main/plate.png'
 import shelf from '../assets/menu/shelf.png'
 import styles from './MenuList.module.css'
@@ -96,7 +97,15 @@ export default function MenuList() {
                   <Link key={menu.menuId} to={`/menus/${menu.menuId}`} className={styles.menu}>
                     <span className={styles.dish}>
                       <img src={plate} alt="" className={styles.plate} />
-                      {menu.imageUrl && <img src={menu.imageUrl} alt="" className={styles.food} />}
+                      {menu.imageUrl && (
+                        <img
+                          src={menu.imageUrl}
+                          alt=""
+                          crossOrigin="anonymous"
+                          className={styles.food}
+                          onLoad={fitFood(61.5, 54)}
+                        />
+                      )}
                     </span>
                     <span className={styles.label}>
                       <span

@@ -6,6 +6,7 @@ import Button from '../../components/Button'
 import TextField from '../../components/TextField'
 import plate from '../../assets/main/plate.png'
 import imageIcon from '../../assets/admin/image.svg'
+import { fitFood } from '../../utils/fitFood'
 import styles from './Admin.module.css'
 
 const NUTRIENTS = [
@@ -152,13 +153,13 @@ export default function AdminMenuApprove() {
               <IllustrationUpload
                 title="선반용 일러스트"
                 description="식단 목록 냉장고 선반의 접시 위에 올라가요"
-                guide="PNG 투명 배경 · 가로 2:1 · 권장 248 × 124px"
+                guide="PNG 투명 배경 · 420 × 351px · 기본 메뉴와 같은 구도"
                 file={shelfImage}
                 onChange={setShelfImage}
                 renderPreview={(url) => (
                   <span className={styles.shelfPreview}>
                     <img src={plate} alt="" />
-                    <img src={url} alt="선반용 일러스트 미리보기" />
+                    <img src={url} alt="선반용 일러스트 미리보기" onLoad={fitFood(75, 63)} />
                   </span>
                 )}
               />
