@@ -6,6 +6,7 @@ import Button from '../../components/Button'
 import TextField from '../../components/TextField'
 import plate from '../../assets/main/plate.png'
 import imageIcon from '../../assets/admin/image.svg'
+import { fitFood } from '../../utils/fitFood'
 import styles from './Admin.module.css'
 
 const NUTRIENTS = [
@@ -158,7 +159,7 @@ export default function AdminMenuApprove() {
                 renderPreview={(url) => (
                   <span className={styles.shelfPreview}>
                     <img src={plate} alt="" />
-                    <img src={url} alt="선반용 일러스트 미리보기" />
+                    <img src={url} alt="선반용 일러스트 미리보기" onLoad={fitFood(75, 63)} />
                   </span>
                 )}
               />
