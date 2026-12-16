@@ -100,6 +100,13 @@ export default function MyRecipes({ kind }) {
           </div>
         ))}
       </section>
+
+      {/* 내가 만든 레시피는 목록이 있어도 아래에 작성 버튼 */}
+      {kind === 'menus' && loaded && menus.length > 0 && (
+        <Button className={styles.writeButton} onClick={() => navigate(page.action.to)}>
+          {page.action.label}
+        </Button>
+      )}
     </div>
   )
 }

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { isLoggedIn } from '../api/auth'
 import { getMenus } from '../api/menus'
 import BackHeader from '../components/BackHeader'
+import Button from '../components/Button'
 import { CATEGORIES } from '../constants/categories'
 import { fitFood } from '../utils/fitFood'
 import plate from '../assets/main/plate.png'
@@ -22,6 +23,7 @@ function toShelves(menus) {
 // 10 식단 목록 (/menus?category=CALORIE)
 export default function MenuList() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const navigate = useNavigate()
   const category = CATEGORIES.some((c) => c.value === searchParams.get('category'))
     ? searchParams.get('category')
     : CATEGORIES[0].value
@@ -79,9 +81,9 @@ export default function MenuList() {
             </div>
           </div>
           {isShared && (
-            <Link to="/menus/new" className={styles.register}>
+            <Button className={styles.register} onClick={() => navigate('/menus/new')}>
               공유식단 등록하기
-            </Link>
+            </Button>
           )}
         </>
       )}
@@ -124,6 +126,15 @@ export default function MenuList() {
               })}
             </div>
           ))}
+        </div>
+      )}
+
+      {/* 공유 탭은 식단이 있어도 맨 아래에 등록 버튼 */}
+      {!loading && !isEmpty && isShared && (
+        <div className={styles.registerBar}>
+          <Button className={styles.register} onClick={() => navigate('/menus/new')}>
+            공유식단 등록하기
+          </Button>
         </div>
       )}
     </div>

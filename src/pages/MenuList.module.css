@@ -80,16 +80,21 @@
 }
 
 .register {
-  width: 318px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: var(--green);
-  color: var(--white);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.4;
-  text-align: center;
-  text-decoration: none;
+  width: 342px;
+}
+
+.registerBar {
+  /* 식단이 많아 스크롤해도 화면 아래에 붙어 있고, 배경으로 뒤 선반을 가려요 */
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+  margin-top: 8px;
+  padding: 24px 0 calc(24px + var(--safe-bottom));
+  margin-bottom: calc(-24px - var(--safe-bottom));
+  background: linear-gradient(to bottom, transparent, var(--white) 24px);
 }
 
 /* 선반: 한 줄에 메뉴 2개 */
