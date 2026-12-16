@@ -18,6 +18,12 @@
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 
+  /* 마우스 커서 (피그마 '마우스커서' 페이지): 기본 화살표 · 메인 냉장고 그릇 포크·숟가락 · 냉장고 위 칸 메모 연필
+     숫자는 클릭이 잡히는 끝점(px) */
+  --cursor-default: image-set(url('./assets/cursor/default.png') 1x, url('./assets/cursor/default@2x.png') 2x) 2 5, default;
+  --cursor-fork: image-set(url('./assets/cursor/fork.png') 1x, url('./assets/cursor/fork@2x.png') 2x) 4 6, pointer;
+  --cursor-pencil: image-set(url('./assets/cursor/pencil.png') 1x, url('./assets/cursor/pencil@2x.png') 2x) 2 30, pointer;
+
   font-family: 'Pretendard Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--text);
 }
@@ -53,6 +59,16 @@ textarea {
   font: inherit;
 }
 
-button {
-  cursor: pointer;
+/* 누르는 곳도 기본 화살표 (글 쓰는 칸만 브라우저 기본 I자) */
+html,
+a,
+button,
+label,
+select,
+summary,
+[role='button'],
+input[type='checkbox'],
+input[type='radio'],
+input[type='file'] {
+  cursor: var(--cursor-default);
 }

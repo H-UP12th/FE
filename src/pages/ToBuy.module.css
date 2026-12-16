@@ -84,7 +84,7 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
-  cursor: pointer;
+  cursor: var(--cursor-default);
 }
 
 /* 진짜 체크박스는 숨기고 디자인 박스를 보여줘요 (키보드·화면낭독기는 그대로 동작) */
