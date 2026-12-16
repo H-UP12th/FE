@@ -398,7 +398,8 @@
 .popularTape {
   position: absolute;
   left: 37.68px;
-  top: 0;
+  /* 이름표 윗변에만 걸치게 올려서 글씨를 가리지 않아요 */
+  top: -3px;
   z-index: 2;
   width: 28px;
   height: 9px;
