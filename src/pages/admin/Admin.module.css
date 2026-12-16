@@ -397,7 +397,7 @@
   border: 1.2px dashed var(--green);
   border-radius: 14px;
   background: var(--tag-green);
-  cursor: pointer;
+  cursor: var(--cursor-default);
 }
 
 .uploadDone {

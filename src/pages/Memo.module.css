@@ -97,7 +97,7 @@
 
 .save:disabled {
   opacity: 0.6;
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 
 /* 지난 메모 카드 (가로로 넘겨봐요) */

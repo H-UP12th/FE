@@ -61,7 +61,7 @@
   border: 1.2px dashed var(--green);
   border-radius: 16px;
   background: var(--tag-green);
-  cursor: pointer;
+  cursor: var(--cursor-default);
 }
 
 .photo {
@@ -325,7 +325,7 @@
 
 .primary:disabled {
   background: var(--gray);
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 
 .prev {

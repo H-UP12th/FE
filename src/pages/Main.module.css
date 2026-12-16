@@ -234,6 +234,13 @@
   inset: 0 auto auto 0;
 }
 
+/* 냉장고 위 칸 메모들은 연필 커서 */
+.mypage,
+.toBuy,
+.memo {
+  cursor: var(--cursor-pencil);
+}
+
 .toBuyNote {
   position: absolute;
   left: 161px;
@@ -346,6 +353,8 @@
   align-items: center;
   width: 104px;
   text-decoration: none;
+  /* 그릇(카테고리·인기식단)은 포크·숟가락 커서 */
+  cursor: var(--cursor-fork);
 }
 
 .category img {
@@ -414,6 +423,7 @@
   border: none;
   border-radius: 50%;
   background: transparent;
+  cursor: var(--cursor-fork);
   transform-origin: 0 0;
   transition:
     transform 0.3s,
