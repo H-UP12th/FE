@@ -91,7 +91,7 @@
   display: flex;
   justify-content: center;
   align-self: stretch;
-  margin-top: 8px;
+  margin-top: auto; /* 식단이 적어도 화면 맨 아래로 */
   padding: 24px 0 calc(24px + var(--safe-bottom));
   margin-bottom: calc(-24px - var(--safe-bottom));
   background: linear-gradient(to bottom, transparent, var(--white) 24px);
