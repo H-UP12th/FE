@@ -41,3 +41,9 @@
   font-size: 11px;
   font-weight: 500;
 }
+
+/* 상세용 일러스트(4:3)가 잘리지 않게 통째로 넣고, 남는 위아래는 그림 배경색(크림)으로 채워요 */
+img.thumb {
+  background: #fcf8ec;
+  object-fit: contain;
+}
