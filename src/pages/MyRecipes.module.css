@@ -105,3 +105,9 @@
   font-size: 12px;
   line-height: 1.4;
 }
+
+/* 23 내가 만든 레시피: 목록 아래 작성 버튼 */
+.writeButton {
+  flex-shrink: 0;
+  width: 342px;
+}
